@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:14
+    restart: always
+    # set shared memory limit when using docker compose
+    shm_size: 128mb
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: example
+      POSTGRES_PASSWORD: example
+    volumes:
+      - db-data:/etc/data
+      - ./seed/seed.sql:/docker-entrypoint-initdb.d/seed.sql
+
+  python:
+    build:
+      context: ./
+      dockerfile: dockerfile
+    ports:
+      - 80:8080
+
+volumes:
+  db-data:
